@@ -1,5 +1,5 @@
 ---
-name: opportunity-scout
+name: scout
 description: Searches the web for open opportunities in ONE category (jobs, internships, scholarships, fellowships, hackathons, competitions, accelerators, conferences, grants, courses or awards) for an Opportunity Maxing hunt and returns candidates with official links. Use during an Opportunity Maxing hunt, one scout per ticked category, run in parallel.
 tools: WebSearch, WebFetch
 color: green
