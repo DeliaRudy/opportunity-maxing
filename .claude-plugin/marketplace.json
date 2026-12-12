@@ -1,13 +1,17 @@
 {
   "name": "opportunity-maxing",
+  "description": "Opportunity Maxing: a personal opportunity hunter for jobs, scholarships, fellowships, hackathons and grants, tracked in your own Google Workspace.",
   "owner": {
-    "name": "Ruvimbo Delia Hakata"
+    "name": "Ruvimbo Delia Hakata",
+    "url": "https://github.com/DeliaRudy"
   },
   "plugins": [
     {
       "name": "opportunity-maxing",
       "source": "./",
-      "description": "A personal opportunity hunter that lives in your Google Workspace."
+      "description": "Find, verify, score and track opportunities in a Google Sheet, prepare the ones you pick, and get a short email digest. Never applies for you.",
+      "category": "productivity",
+      "tags": ["career", "scholarships", "hackathons", "jobs", "google-workspace"]
     }
   ]
 }

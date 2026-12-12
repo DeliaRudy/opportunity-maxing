@@ -8,42 +8,68 @@ It started as the tracker I use for my own hunt. This is the version anyone can 
 
 ---
 
-## Two ways to use it
+## Three ways to use it
 
 ### 1. Prompt version (no code)
 
 Open [`PROMPT.md`](PROMPT.md), copy the box into Claude, ChatGPT or Gemini (with Google Drive connected), fill in the blanks, send. That's it.
 
-### 2. Developer version (Claude skill)
+### 2. Claude Code plugin
 
-**Claude Code**
+Opportunity Maxing is a Claude Code plugin with its own marketplace. In Claude Code:
 
 ```
 /plugin marketplace add DeliaRudy/opportunity-maxing
 /plugin install opportunity-maxing@opportunity-maxing
 ```
 
-Or copy `skills/opportunity-maxing/` into `~/.claude/skills/`.
+Or from your shell:
 
-**Claude.ai / Claude desktop**
+```bash
+claude plugin marketplace add DeliaRudy/opportunity-maxing
+claude plugin install opportunity-maxing@opportunity-maxing
+```
 
-Download `opportunity-maxing-skill.zip` from the latest release and upload it under Settings → Capabilities → Skills. Switch on the Google Drive, Gmail and Calendar connectors.
-
-Then say:
+Then make sure Claude Code can reach Google Drive, Gmail and (optionally) Google Calendar. If you sign in to Claude Code with your Claude account, the connectors you switched on at claude.ai show up under `/mcp`; otherwise add a Google Workspace MCP server with `claude mcp add`. Then run:
 
 ```
-/opportunity-maxing setup
+/opportunity-maxing:setup
 ```
+
+To update later: `/plugin marketplace update opportunity-maxing`.
+
+#### Commands
 
 | Command | What it does |
 |---|---|
-| `setup` | Asks what you're hunting and about you, builds the Drive folder, Sheet and profile Doc, runs a first hunt |
-| `hunt` | Re-checks what you have, searches the categories you ticked, scores fit, emails a digest if something needs you |
-| `prep OPP-004` | Makes a Plan doc for one opportunity: checklist, dates, which of your facts answer which question |
-| `add <link>` | Adds one opportunity you found yourself |
-| `status` | What's due in the next 14 days, in chat only |
+| `/opportunity-maxing:setup [what you're hunting, or paste your CV]` | Asks what you're hunting and about you, builds the Drive folder, Sheet and profile Doc, runs a first hunt, offers a schedule |
+| `/opportunity-maxing:hunt [category]` | Re-checks what you have, searches the categories you ticked (or just one), scores fit, emails a digest if something needs you |
+| `/opportunity-maxing:prep OPP-004` | Makes a Plan doc for one opportunity: checklist, dates, which of your facts answer which question |
+| `/opportunity-maxing:add <link>` | Adds one opportunity you found yourself |
+| `/opportunity-maxing:status [days]` | What's due in the next 14 days (or the days you give), in chat only. Changes nothing |
 
-If your Claude can run scheduled tasks, setup offers to run `hunt` every few days.
+You don't have to use the commands. Say "run my hunt", "what's due this week?" or "help me apply to OPP-004" and Claude picks the right skill on its own.
+
+#### What's inside the plugin
+
+| Part | Name | What it does |
+|---|---|---|
+| Skill | `opportunity-maxing` | The core: modes, rules and the shared reference files. Claude loads it whenever you talk about finding or tracking opportunities |
+| Skills | `setup`, `hunt`, `prep`, `add`, `status` | One slash command per mode. `hunt` can also be picked by Claude and by scheduled tasks; the others run only when you type them |
+| Agent | `opportunity-scout` | Searches one category and returns candidates with official links. A hunt starts one per category, in parallel |
+| Agent | `opportunity-verifier` | Opens one candidate's official page, checks deadline, eligibility and red flags, converts the deadline to your time zone and scores fit |
+
+The agents only research. Only the main conversation writes to your Sheet, Docs, Calendar or Gmail, so every change happens where you can see it.
+
+The plugin has no hooks or bundled MCP server on purpose: nothing needs to run on every tool call, and your Google access comes from the connectors you already trust rather than from a server this plugin ships.
+
+#### Run it on a schedule
+
+During setup, if your Claude can run scheduled tasks, it offers to run `/opportunity-maxing:hunt` every few days (the "Check every" value in your Setup tab). You can also set one up yourself with any scheduler that starts Claude Code with that prompt.
+
+### 3. Claude.ai / Claude desktop (skill upload)
+
+Download `opportunity-maxing-skill.zip` from the [latest release](https://github.com/DeliaRudy/opportunity-maxing/releases/latest) (or build it with `./scripts/build-skill-zip.sh`) and upload it under Settings → Capabilities → Skills. Switch on the Google Drive, Gmail and Calendar connectors. Then say "set up Opportunity Maxing" or "run my hunt". The uploaded skill has every mode; the slash commands and helper agents are Claude Code only.
 
 ---
 
@@ -87,17 +113,40 @@ Full layout: [`skills/opportunity-maxing/references/workspace-setup.md`](skills/
 
 ```
 opportunity-maxing/
-├── PROMPT.md                         prompt version
-├── .claude-plugin/                   plugin + marketplace manifest
-└── skills/opportunity-maxing/
-    ├── SKILL.md                      modes and rules
-    ├── references/
-    │   ├── workspace-setup.md        folder, tabs, columns, doc, calendar
-    │   ├── hunting.md                how a hunt run works
-    │   └── digest.md                 the email
-    └── templates/
-        └── profile-doc.md            "My Opportunity Profile"
+├── PROMPT.md                          prompt version
+├── .claude-plugin/
+│   ├── plugin.json                    plugin manifest
+│   └── marketplace.json               lets people /plugin marketplace add this repo
+├── skills/
+│   ├── opportunity-maxing/            core skill (also the Claude.ai upload)
+│   │   ├── SKILL.md                   modes and rules
+│   │   ├── references/
+│   │   │   ├── workspace-setup.md     folder, tabs, columns, doc, calendar
+│   │   │   ├── hunting.md             how a hunt run works
+│   │   │   └── digest.md              the email
+│   │   └── templates/
+│   │       └── profile-doc.md         "My Opportunity Profile"
+│   ├── setup/SKILL.md                 /opportunity-maxing:setup
+│   ├── hunt/SKILL.md                  /opportunity-maxing:hunt
+│   ├── prep/SKILL.md                  /opportunity-maxing:prep
+│   ├── add/SKILL.md                   /opportunity-maxing:add
+│   └── status/SKILL.md                /opportunity-maxing:status
+├── agents/
+│   ├── opportunity-scout.md           searches one category
+│   └── opportunity-verifier.md        checks one opportunity, scores fit
+├── scripts/build-skill-zip.sh         builds the Claude.ai upload
+└── .github/workflows/plugin.yml       validates the plugin, attaches the zip to releases
 ```
+
+## Developing
+
+```bash
+claude plugin validate . --strict                               # plugin
+claude plugin validate .claude-plugin/marketplace.json --strict # marketplace
+claude --plugin-dir .                                           # try your local copy
+```
+
+Run `/reload-plugins` after editing a skill or agent. Bump `version` in `.claude-plugin/plugin.json` when you release, or installed copies won't update.
 
 ## Contributing
 
