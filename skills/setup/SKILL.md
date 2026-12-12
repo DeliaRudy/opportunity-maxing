@@ -17,3 +17,5 @@ Use these files from the plugin:
 If the user passed anything with the command, treat it as their answers or their CV and only ask for what is still missing:
 
 $ARGUMENTS
+
+If a plugin file path above doesn't open (some Claude apps don't expand plugin paths), use the `opportunity-maxing` skill from this same plugin instead: it has the same rules and reference files.

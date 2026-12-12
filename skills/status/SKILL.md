@@ -18,3 +18,5 @@ Reply with:
 4. One line linking the tracker.
 
 Show dates in the home time zone from the Setup tab. If there is no tracker yet, say so and suggest `/opportunity-maxing:setup`.
+
+If a plugin file path above doesn't open (some Claude apps don't expand plugin paths), use the `opportunity-maxing` skill from this same plugin instead: it has the same rules and reference files.
