@@ -12,3 +12,5 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/opportunity-maxing/SKILL.md` for the rules th
 If no ID was given, read the tracker, list the rows with `Track? = Y` or Status `Preparing` by deadline, and ask which one.
 
 Never write the user's essays unless they ask, and never submit anything.
+
+If a plugin file path above doesn't open (some Claude apps don't expand plugin paths), use the `opportunity-maxing` skill from this same plugin instead: it has the same rules and reference files.

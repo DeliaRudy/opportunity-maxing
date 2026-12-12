@@ -67,9 +67,9 @@ The plugin has no hooks or bundled MCP server on purpose: nothing needs to run o
 
 During setup, if your Claude can run scheduled tasks, it offers to run `/opportunity-maxing:hunt` every few days (the "Check every" value in your Setup tab). You can also set one up yourself with any scheduler that starts Claude Code with that prompt.
 
-### 3. Claude.ai / Claude desktop (skill upload)
+### 3. Claude.ai / Claude desktop
 
-Download `opportunity-maxing-skill.zip` from the [latest release](https://github.com/DeliaRudy/opportunity-maxing/releases/latest) (or build it with `./scripts/build-skill-zip.sh`) and upload it under Settings → Capabilities → Skills. Switch on the Google Drive, Gmail and Calendar connectors. Then say "set up Opportunity Maxing" or "run my hunt". The uploaded skill has every mode; the slash commands and helper agents are Claude Code only.
+Once the plugin is listed in Anthropic's plugin directory, add it from **Customize → Plugins** on claude.ai. Until then, download `opportunity-maxing-skill.zip` from the [latest release](https://github.com/DeliaRudy/opportunity-maxing/releases/latest) (or build it with `./scripts/build-skill-zip.sh`) and upload it under Settings → Capabilities → Skills. Switch on the Google Drive, Gmail and Calendar connectors. Then say "set up Opportunity Maxing" or "run my hunt". The uploaded skill has every mode; the slash commands and helper agents are Claude Code only.
 
 ---
 
@@ -99,6 +99,17 @@ Full layout: [`skills/opportunity-maxing/references/workspace-setup.md`](skills/
 - A Sheet is the right shape for a tracker: filter by deadline, sort by fit, share with a mentor.
 - Your data stays in your own Drive, not in a chat history or someone's app.
 - It works with whichever AI you use, because the system is the files, not the chat.
+
+## What it accesses
+
+Opportunity Maxing is plain instructions for Claude: no server, no tracking, nothing sent to the author. When it runs, Claude:
+
+- **searches the web and opens official opportunity pages** (search queries contain your fields, regions and eligibility facts such as an age band, never your name or contact details);
+- **reads and writes files in your own Google Drive**: the `Opportunity Maxing` folder, the tracker Sheet, your profile Doc and Plan docs;
+- **sends one digest email** through your Gmail, only to the address in your Setup tab;
+- **adds Calendar events** for opportunities you track, only if you turn that on.
+
+Google access comes from the connectors you have already set up in Claude. Full details in [`PRIVACY.md`](PRIVACY.md).
 
 ## Rules it follows
 

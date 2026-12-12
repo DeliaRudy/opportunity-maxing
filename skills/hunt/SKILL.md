@@ -19,3 +19,5 @@ If the user named a category, search only that one this run (still re-check ever
 $ARGUMENTS
 
 Finish with a one-paragraph summary: categories searched, new rows, closed rows, tracked deadlines in the next 7 days, and whether the digest was sent.
+
+If a plugin file path above doesn't open (some Claude apps don't expand plugin paths), use the `opportunity-maxing` skill from this same plugin instead: it has the same rules and reference files.
