@@ -25,7 +25,10 @@ jobs:
       - name: Validate marketplace
         run: claude plugin validate .claude-plugin/marketplace.json --strict
       - name: Build Claude.ai skill zip
-        run: ./scripts/build-skill-zip.sh
+        run: |
+          mkdir -p dist
+          cd skills
+          zip -rq ../dist/opportunity-maxing-skill.zip opportunity-maxing -x '*.DS_Store'
       - uses: actions/upload-artifact@v4
         with:
           name: opportunity-maxing-skill

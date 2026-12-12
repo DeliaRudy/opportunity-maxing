@@ -69,7 +69,7 @@ During setup, if your Claude can run scheduled tasks, it offers to run `/opportu
 
 ### 3. Claude.ai / Claude desktop
 
-Once the plugin is listed in Anthropic's plugin directory, add it from **Customize → Plugins** on claude.ai. Until then, download `opportunity-maxing-skill.zip` from the [latest release](https://github.com/DeliaRudy/opportunity-maxing/releases/latest) (or build it with `./scripts/build-skill-zip.sh`) and upload it under Settings → Capabilities → Skills. Switch on the Google Drive, Gmail and Calendar connectors. Then say "set up Opportunity Maxing" or "run my hunt". The uploaded skill has every mode; the slash commands and helper agents are Claude Code only.
+Once the plugin is listed in Anthropic's plugin directory, add it from **Customize → Plugins** on claude.ai. Until then, download `opportunity-maxing-skill.zip` from the [latest release](https://github.com/DeliaRudy/opportunity-maxing/releases/latest) (or zip the `skills/opportunity-maxing` folder yourself) and upload it under Settings → Capabilities → Skills. Switch on the Google Drive, Gmail and Calendar connectors. Then say "set up Opportunity Maxing" or "run my hunt". The uploaded skill has every mode; the slash commands and helper agents are Claude Code only.
 
 ---
 
@@ -145,8 +145,7 @@ opportunity-maxing/
 ├── agents/
 │   ├── opportunity-scout.md           searches one category
 │   └── opportunity-verifier.md        checks one opportunity, scores fit
-├── scripts/build-skill-zip.sh         builds the Claude.ai upload
-└── .github/workflows/plugin.yml       validates the plugin, attaches the zip to releases
+└── .github/workflows/plugin.yml       validates the plugin, builds the Claude.ai zip for releases
 ```
 
 ## Developing
