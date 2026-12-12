@@ -1,12 +1,14 @@
 {
   "name": "opportunity-maxing",
-  "version": "0.1.0",
-  "description": "A personal opportunity hunter that lives in your Google Workspace: jobs, scholarships, fellowships, hackathons, competitions, conferences and grants, verified, scored against your profile and tracked in a Sheet.",
+  "displayName": "Opportunity Maxing",
+  "version": "0.2.0",
+  "description": "A personal opportunity hunter that lives in your Google Workspace: finds jobs, scholarships, fellowships, hackathons, competitions, conferences and grants, verifies them on the official page, scores them against your profile, tracks them in a Sheet and emails you a digest. It prepares; you apply.",
   "author": {
-    "name": "Ruvimbo Delia Hakata"
+    "name": "Ruvimbo Delia Hakata",
+    "url": "https://github.com/DeliaRudy"
   },
   "homepage": "https://github.com/DeliaRudy/opportunity-maxing",
   "repository": "https://github.com/DeliaRudy/opportunity-maxing",
   "license": "MIT",
-  "keywords": ["opportunities", "scholarships", "hackathons", "jobs", "fellowships", "google-workspace", "tracker"]
+  "keywords": ["opportunities", "scholarships", "hackathons", "jobs", "fellowships", "grants", "career", "google-workspace", "tracker"]
 }

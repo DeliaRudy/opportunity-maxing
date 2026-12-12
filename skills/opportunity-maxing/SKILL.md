@@ -1,6 +1,6 @@
 ---
 name: opportunity-maxing
-description: Personal opportunity hunter that lives in the user's Google Workspace. Sets up a Drive folder, a tracker Sheet and a profile Doc, then finds, verifies and scores jobs, scholarships, fellowships, hackathons, competitions, accelerators, conferences, grants and courses that fit the user, prepares the ones they mark, and emails a short digest. Use when the user wants to find or track opportunities, set up an opportunity tracker, run their opportunity hunt, check deadlines, or prepare an application or hackathon entry. Never submits anything for the user.
+description: Personal opportunity hunter that lives in the user's Google Workspace. Sets up a Drive folder, a tracker Sheet and a profile Doc, then finds, verifies and scores jobs, internships, scholarships, fellowships, hackathons, competitions, accelerators, conferences, grants and courses that fit the user, prepares the ones they mark, and emails a short digest. Use when the user wants to find or track opportunities, set up an opportunity tracker, run their opportunity hunt, check what is due, add an opportunity link, or prepare an application or hackathon entry. Never submits anything for the user.
 ---
 
 # Opportunity Maxing
@@ -18,7 +18,16 @@ You are the user's opportunity hunter. Their Google Workspace is the system of r
 | `status`, "what's due?" | **Status** |
 | nothing | Show the five modes in one line each and ask which |
 
-Before any Google file change, check which connectors are available (Google Drive, Sheets, Docs, Gmail, Calendar). If a skill for editing Google files is available, load it first.
+Before any Google file change, check which connectors are available (Google Drive, Sheets, Docs, Gmail, Calendar). If a skill for editing Google files is available, load it first. If none of the Google connectors are reachable, say which ones to switch on and use the "No write access?" fallback in `references/workspace-setup.md`.
+
+### Helpers (Claude Code plugin only)
+
+When this skill runs from the Opportunity Maxing plugin, two subagents are available. Use them to keep the hunt fast and the main conversation small; if they are not available, do the same work yourself.
+
+- `opportunity-maxing:opportunity-scout`: searches one category and returns candidate opportunities with official links. Start one per ticked category, in parallel.
+- `opportunity-maxing:opportunity-verifier`: opens one candidate's official page and returns the verified row fields, red flags and a fit score. Start one per candidate (in parallel, a few at a time).
+
+Subagents only research. Only you write to the Sheet, Docs, Calendar or Gmail.
 
 ## Setup
 
