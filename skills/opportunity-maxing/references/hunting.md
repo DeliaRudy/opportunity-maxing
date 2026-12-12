@@ -20,7 +20,7 @@ For rows with Status New, Watch or Preparing:
 
 ## 3. Search
 
-If the `opportunity-scout` and `opportunity-verifier` subagents are available (see SKILL.md → Helpers), give each scout one category plus the Setup values, a short profile summary (only the facts that decide eligibility, never contact details) and the names already in that tab; then give each candidate to a verifier. Merge their results and carry on from section 5. Otherwise do sections 3 and 4 yourself.
+If the `scout` and `verifier` subagents are available (see SKILL.md → Helpers), give each scout one category plus the Setup values, a short profile summary (only the facts that decide eligibility, never contact details) and the names already in that tab; then give each candidate to a verifier. Merge their results and carry on from section 5. Otherwise do sections 3 and 4 yourself.
 
 Only for the categories ticked in Setup. Per run, about 4 searches per category, at most 8 new rows per category. Mix:
 - the user's fields and themes + the category + the current and next year ("AI fellowship 2027 Africa fully funded"),

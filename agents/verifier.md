@@ -1,5 +1,5 @@
 ---
-name: opportunity-verifier
+name: verifier
 description: Opens ONE opportunity's official page and returns verified tracker fields for Opportunity Maxing (deadline converted to the user's time zone, funding, eligibility, what the application needs, prep days) plus red flags and a fit score against the user's profile. Use during an Opportunity Maxing hunt, add or prep, one verifier per candidate.
 tools: WebFetch, WebSearch
 color: blue

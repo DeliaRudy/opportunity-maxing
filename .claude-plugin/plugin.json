@@ -1,7 +1,7 @@
 {
   "name": "opportunity-maxing",
   "displayName": "Opportunity Maxing",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A personal opportunity hunter that lives in your Google Workspace: finds jobs, scholarships, fellowships, hackathons, competitions, conferences and grants, verifies them on the official page, scores them against your profile, tracks them in a Sheet and emails you a digest. It prepares; you apply.",
   "author": {
     "name": "Ruvimbo Delia Hakata",
